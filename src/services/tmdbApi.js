@@ -17,4 +17,16 @@ export const getPopularMovies = async (page = 1) => {
   return response.data;
 };
 
+export const searchMovies = async (query, page = 1) => {
+  const response = await tmdbApi.get("/search/movie", {
+    params: {
+      api_key: API_KEY,
+      query,
+      page,
+    },
+  });
+
+  return response.data;
+};
+
 export default tmdbApi;
