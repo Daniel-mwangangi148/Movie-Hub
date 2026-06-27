@@ -1,15 +1,10 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Home from "./pages/Home";
-import MovieDetails from "./pages/MovieDetails";
-
 function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/movie/:id" element={<MovieDetails />} />
-      </Routes>
-    </BrowserRouter>
+    <div className="flex items-center justify-center min-h-screen bg-gray-900">
+      <h1 className="text-5xl font-bold text-red-500">
+        Tailwind is Working 🚀
+      </h1>
+    </div>
   );
 }
 
