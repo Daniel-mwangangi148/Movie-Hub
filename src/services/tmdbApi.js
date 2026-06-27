@@ -1,0 +1,20 @@
+import axios from "axios";
+
+const API_KEY = import.meta.env.VITE_TMDB_API_KEY;
+
+const tmdbApi = axios.create({
+  baseURL: "https://api.themoviedb.org/3",
+});
+
+export const getPopularMovies = async (page = 1) => {
+  const response = await tmdbApi.get("/movie/popular", {
+    params: {
+      api_key: API_KEY,
+      page,
+    },
+  });
+
+  return response.data;
+};
+
+export default tmdbApi;
