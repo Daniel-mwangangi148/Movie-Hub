@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useState } from "react";
 import {
   isFavorite,
@@ -6,6 +6,8 @@ import {
 } from "../../utils/favorites";
 
 function MovieCard({ movie }) {
+  const location = useLocation();
+
   const poster = movie.poster_path
     ? `https://image.tmdb.org/t/p/w500${movie.poster_path}`
     : "https://via.placeholder.com/500x750?text=No+Image";
@@ -19,12 +21,18 @@ function MovieCard({ movie }) {
         day: "numeric",
       })
     : "Unknown";
-    const [favorite, setFavorite] = useState(
-  isFavorite(movie.id)
-);
+
+  const [favorite, setFavorite] = useState(
+    isFavorite(movie.id)
+  );
 
   return (
-    <Link to={`/movie/${movie.id}`}>
+    <Link
+      to={`/movie/${movie.id}`}
+      state={{
+        from: location.pathname + location.search,
+      }}
+    >
       <div className="bg-slate-900 rounded-2xl overflow-hidden shadow-lg hover:shadow-red-500/20 hover:-translate-y-2 transition-all duration-300">
 
         {/* Poster */}
@@ -36,26 +44,26 @@ function MovieCard({ movie }) {
             className="w-full h-[105] object-cover"
           />
 
-          {/* Rating Badge */}
+          {/* Rating */}
           <div className="absolute top-3 left-3 bg-yellow-400 text-black px-3 py-1 rounded-full text-sm font-bold shadow">
             ⭐ {rating}
           </div>
 
+          {/* Favorite */}
           <button
-              onClick={(e) => {
-                e.preventDefault();
-                toggleFavorite(movie.id);
-                setFavorite(!favorite);
-              }}
-              className="absolute top-3 right-3 text-2xl"
-            >
-              {favorite ? "❤️" : "🤍"}
-            </button>
+            onClick={(e) => {
+              e.preventDefault();
+              toggleFavorite(movie.id);
+              setFavorite(!favorite);
+            }}
+            className="absolute top-3 right-3 text-2xl"
+          >
+            {favorite ? "❤️" : "🤍"}
+          </button>
 
         </div>
 
         {/* Movie Info */}
-
         <div className="p-4">
 
           <h2 className="text-xl font-bold text-white line-clamp-2">

@@ -52,3 +52,85 @@ export const getSimilarMovies = async (id) => {
 
   return response.data;
 };
+
+// Get Movie Videos (Trailers)
+export const getMovieVideos = async (id) => {
+  const response = await tmdbApi.get(`/movie/${id}/videos`, {
+    params: {
+      api_key: API_KEY,
+    },
+  });
+
+  return response.data;
+};
+
+// Get Movie Credits (Cast)
+export const getMovieCredits = async (id) => {
+  const response = await tmdbApi.get(`/movie/${id}/credits`, {
+    params: {
+      api_key: API_KEY,
+    },
+  });
+
+  return response.data;
+};
+
+// Get Trending Movies
+export const getTrendingMovies = async (page = 1) => {
+  const response = await tmdbApi.get("/trending/movie/day", {
+    params: {
+      api_key: API_KEY,
+      page,
+    },
+  });
+
+  return response.data;
+};
+
+// Get Top Rated Movies
+export const getTopRatedMovies = async (page = 1) => {
+  const response = await tmdbApi.get("/movie/top_rated", {
+    params: {
+      api_key: API_KEY,
+      page,
+    },
+  });
+
+  return response.data;
+};
+
+// Get Upcoming Movies
+export const getUpcomingMovies = async (page = 1) => {
+  const response = await tmdbApi.get("/movie/upcoming", {
+    params: {
+      api_key: API_KEY,
+      page,
+    },
+  });
+
+  return response.data;
+};
+
+// Get All Movie Genres
+export const getGenres = async () => {
+  const response = await tmdbApi.get("/genre/movie/list", {
+    params: {
+      api_key: API_KEY,
+    },
+  });
+
+  return response.data;
+};
+
+// Discover Movies by Genre
+export const discoverMovies = async (genreId, page = 1) => {
+  const response = await tmdbApi.get("/discover/movie", {
+    params: {
+      api_key: API_KEY,
+      with_genres: genreId,
+      page,
+    },
+  });
+
+  return response.data;
+};

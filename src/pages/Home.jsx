@@ -1,13 +1,21 @@
 import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import {
   getPopularMovies,
+  getTrendingMovies,
+  getTopRatedMovies,
+  getUpcomingMovies,
   searchMovies,
+  getGenres,
+  discoverMovies,
 } from "../services/tmdbApi";
 
 import MovieCard from "../components/movies/MovieCard";
 import Navbar from "../components/layout/Navbar";
 import Pagination from "../components/Pagination";
-import LoadingSpinner from "../components/LoadingSpinner";
+import MovieCardSkeleton from "../components/movies/MovieCardSkeleton";
+import GenreFilter from "../components/movies/GenreFilter";
+import { useCallback } from "react";
 
 function Home() {
   const [movies, setMovies] = useState([]);
@@ -16,7 +24,20 @@ function Home() {
   const [searchTerm, setSearchTerm] = useState("");
   const [debouncedSearchTerm, setDebouncedSearchTerm] = useState("");
 
-  const [page, setPage] = useState(1);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [category, setCategory] = useState("popular");
+  const [genres, setGenres] = useState([]);
+  const [selectedGenre, setSelectedGenre] = useState(null);
+
+  const page = Number(searchParams.get("page")) || 1;
+
+
+  const setPage = useCallback((newPage) => {
+    const params = new URLSearchParams(searchParams);
+    params.set("page", newPage);
+    setSearchParams(params);
+  }, [searchParams, setSearchParams]);
+
   const [totalPages, setTotalPages] = useState(1);
 
   // Debounce Search
@@ -27,18 +48,49 @@ function Home() {
 
     return () => clearTimeout(timer);
   }, [searchTerm]);
- 
+
+  useEffect(() => {
+    async function loadGenres() {
+      try {
+        const data = await getGenres();
+        setGenres(data.genres);
+      } catch (error) {
+        console.error(error);
+      }
+    }
+
+    loadGenres();
+  }, []);
+
   // Fetch Movies
   useEffect(() => {
     async function loadMovies() {
       setLoading(true);
+
       try {
         let data;
 
-        if (debouncedSearchTerm.trim() === "") {
-          data = await getPopularMovies(page);
-        } else {
+        if (selectedGenre) {
+          data = await discoverMovies(selectedGenre, page);
+        } else if (debouncedSearchTerm.trim() !== "") {
           data = await searchMovies(debouncedSearchTerm, page);
+        } else {
+          switch (category) {
+            case "trending":
+              data = await getTrendingMovies(page);
+              break;
+
+            case "topRated":
+              data = await getTopRatedMovies(page);
+              break;
+
+            case "upcoming":
+              data = await getUpcomingMovies(page);
+              break;
+
+            default:
+              data = await getPopularMovies(page);
+          }
         }
 
         setMovies(data.results);
@@ -51,11 +103,14 @@ function Home() {
     }
 
     loadMovies();
-  }, [debouncedSearchTerm, page]);
+  }, [debouncedSearchTerm, page, category, selectedGenre]);
 
-  if (loading) {
-  return <LoadingSpinner />;
-}
+  const categoryTitles = {
+  trending: "🔥 Trending Movies",
+  popular: "⭐ Popular Movies",
+  topRated: "🏆 Top Rated Movies",
+  upcoming: "🎥 Upcoming Movies",
+};
 
   return (
     <>
@@ -65,19 +120,101 @@ function Home() {
           setSearchTerm(value);
           setPage(1);
         }}
-/>
+      />
 
       <div className="max-w-7xl mx-auto px-6 py-10">
 
         <div className="mb-10">
           <h1 className="text-5xl font-bold text-white">
-            🔥 Popular Movies
+            {debouncedSearchTerm
+              ? `🔍 Search Results`
+              : categoryTitles[category]}
           </h1>
 
           <p className="text-gray-400 mt-3 text-lg">
-            Discover trending movies from around the world.
+            {debouncedSearchTerm
+              ? `Showing results for "${debouncedSearchTerm}"`
+              : `Browse the latest ${categoryTitles[category].toLowerCase()}.`}
           </p>
         </div>
+
+        {!debouncedSearchTerm && (
+          <div className="flex flex-wrap gap-4 mb-10">
+
+            {/* Buttons */}        
+          <button
+            onClick={() => {
+              setCategory("trending");
+              setSelectedGenre(null);
+              setPage(1);
+            }}
+            className={`px-5 py-2 rounded-lg transition ${
+              category === "trending"
+                ? "bg-red-600"
+                : "bg-slate-800 hover:bg-slate-700"
+            }`}
+          >
+            🔥 Trending
+          </button>
+
+          <button
+            onClick={() => {
+              setCategory("popular");
+              setSelectedGenre(null);
+              setPage(1);
+            }}
+            className={`px-5 py-2 rounded-lg transition ${
+              category === "popular"
+                ? "bg-red-600"
+                : "bg-slate-800 hover:bg-slate-700"
+            }`}
+          >
+            ⭐ Popular
+          </button>
+
+          <button
+            onClick={() => {
+              setCategory("topRated");
+              setSelectedGenre(null);
+              setPage(1);
+            }}
+            className={`px-5 py-2 rounded-lg transition ${
+              category === "topRated"
+                ? "bg-red-600"
+                : "bg-slate-800 hover:bg-slate-700"
+            }`}
+          >
+            🏆 Top Rated
+          </button>
+
+          <button
+            onClick={() => {
+              setCategory("upcoming");
+              setSelectedGenre(null);
+              setPage(1);
+            }}
+            className={`px-5 py-2 rounded-lg transition ${
+              category === "upcoming"
+                ? "bg-red-600"
+                : "bg-slate-800 hover:bg-slate-700"
+            }`}
+          >
+            🎥 Upcoming
+          </button>
+
+        </div>
+        )}
+
+        {!debouncedSearchTerm && (
+            <GenreFilter
+              genres={genres}
+              selectedGenre={selectedGenre}
+              onGenreChange={(genreId) => {
+                setSelectedGenre(genreId);
+                setPage(1);
+              }}
+            />
+          )}
 
         {movies.length === 0 ? (
           <div className="text-center py-20">
@@ -92,19 +229,27 @@ function Home() {
         ) : (
           <>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-8">
-              {movies.map((movie) => (
-                <MovieCard
-                  key={movie.id}
-                  movie={movie}
-                />
-              ))}
+
+              {loading
+                ? Array.from({ length: 20 }).map((_, index) => (
+                    <MovieCardSkeleton key={index} />
+                  ))
+                : movies.map((movie) => (
+                    <MovieCard
+                      key={movie.id}
+                      movie={movie}
+                    />
+                  ))}
+
             </div>
 
-            <Pagination
-            page={page}
-            totalPages={totalPages}
-            setPage={setPage}
-            />
+            {!loading && (
+              <Pagination
+                page={page}
+                totalPages={totalPages}
+                setPage={setPage}
+              />
+            )}
           </>
         )}
 
