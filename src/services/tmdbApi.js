@@ -6,6 +6,7 @@ const tmdbApi = axios.create({
   baseURL: "https://api.themoviedb.org/3",
 });
 
+// Get Popular Movies
 export const getPopularMovies = async (page = 1) => {
   const response = await tmdbApi.get("/movie/popular", {
     params: {
@@ -17,6 +18,7 @@ export const getPopularMovies = async (page = 1) => {
   return response.data;
 };
 
+// Search Movies
 export const searchMovies = async (query, page = 1) => {
   const response = await tmdbApi.get("/search/movie", {
     params: {
@@ -29,6 +31,7 @@ export const searchMovies = async (query, page = 1) => {
   return response.data;
 };
 
+// Get Movie Details
 export const getMovieDetails = async (id) => {
   const response = await tmdbApi.get(`/movie/${id}`, {
     params: {
@@ -39,4 +42,13 @@ export const getMovieDetails = async (id) => {
   return response.data;
 };
 
-export default tmdbApi;
+// Get Similar Movies
+export const getSimilarMovies = async (id) => {
+  const response = await tmdbApi.get(`/movie/${id}/similar`, {
+    params: {
+      api_key: API_KEY,
+    },
+  });
+
+  return response.data;
+};
