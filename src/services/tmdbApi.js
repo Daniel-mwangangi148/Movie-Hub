@@ -29,4 +29,14 @@ export const searchMovies = async (query, page = 1) => {
   return response.data;
 };
 
+export const getMovieDetails = async (id) => {
+  const response = await tmdbApi.get(`/movie/${id}`, {
+    params: {
+      api_key: API_KEY,
+    },
+  });
+
+  return response.data;
+};
+
 export default tmdbApi;

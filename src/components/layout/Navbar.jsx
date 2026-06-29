@@ -1,17 +1,50 @@
+import { Link } from "react-router-dom";
+
 function Navbar({ searchTerm, onSearchChange }) {
   return (
-    <nav className="bg-slate-900 text-white shadow-md">
+    <nav className="sticky top-0 z-50 bg-slate-950 border-b border-slate-800 shadow-lg">
       <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-        <h1 className="text-3xl font-bold text-red-500">
-          MovieHub
-        </h1>
+        {/* Logo */}
+        <Link
+          to="/"
+          className="flex items-center gap-3"
+        >
+          <span className="text-3xl">🎬</span>
 
+          <div>
+            <h1 className="text-2xl font-bold text-white">
+              MOVIE HUB
+            </h1>
+
+            <p className="text-xs text-gray-400">
+              Discover • Watch • Enjoy
+            </p>
+          </div>
+        </Link>
+
+        {/* Search */}
         <input
           type="text"
           placeholder="Search movies..."
           value={searchTerm}
           onChange={(e) => onSearchChange(e.target.value)}
-          className="w-80 px-4 py-2 rounded-lg bg-white text-black outline-none focus:ring-2 focus:ring-red-500"
+          className="
+            w-96
+            bg-slate-900
+            border
+            border-slate-700
+            rounded-full
+            px-5
+            py-3
+            text-white
+            placeholder:text-gray-500
+            focus:border-red-500
+            focus:ring-2
+            focus:ring-red-500/30
+            outline-none
+            transition-all
+            duration-300
+          "
         />
       </div>
     </nav>
