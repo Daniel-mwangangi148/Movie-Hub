@@ -33,7 +33,7 @@ function MovieCard({ movie }) {
           <img
             src={poster}
             alt={movie.title}
-            className="w-full h-[420px] object-cover"
+            className="w-full h-[105] object-cover"
           />
 
           {/* Rating Badge */}
