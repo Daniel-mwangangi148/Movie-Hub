@@ -1,15 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import MovieCard from "../components/movies/MovieCard";
+import { getFavorites } from "../utils/favorites";
 
 function Favorites() {
   const [favorites, setFavorites] = useState([]);
 
   useEffect(() => {
-    const savedMovies =
-      JSON.parse(localStorage.getItem("favorites")) || [];
-
-    setFavorites(savedMovies);
+    setFavorites(getFavorites());
   }, []);
 
   return (

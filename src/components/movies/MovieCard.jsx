@@ -53,8 +53,9 @@ function MovieCard({ movie }) {
           <button
             onClick={(e) => {
               e.preventDefault();
-              toggleFavorite(movie);
-              setFavorite(!favorite);
+
+              const newStatus = toggleFavorite(movie);
+              setFavorite(newStatus);
             }}
             className="absolute top-3 right-3 text-2xl"
           >

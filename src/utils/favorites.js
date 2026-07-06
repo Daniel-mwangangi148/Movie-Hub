@@ -1,6 +1,5 @@
 export function getFavorites() {
-  const favorites = localStorage.getItem("favorites");
-  return favorites ? JSON.parse(favorites) : [];
+  return JSON.parse(localStorage.getItem("favorites")) || [];
 }
 
 export function isFavorite(id) {
@@ -10,25 +9,22 @@ export function isFavorite(id) {
 export function toggleFavorite(movie) {
   const favorites = getFavorites();
 
-  const exists = favorites.some(
-    (favoriteMovie) => favoriteMovie.id === movie.id
-  );
+  const exists = favorites.some((fav) => fav.id === movie.id);
+
+  let updatedFavorites;
 
   if (exists) {
-    const updated = favorites.filter(
-      (favoriteMovie) => favoriteMovie.id !== movie.id
-    );
-
-    localStorage.setItem(
-      "favorites",
-      JSON.stringify(updated)
+    updatedFavorites = favorites.filter(
+      (fav) => fav.id !== movie.id
     );
   } else {
-    favorites.push(movie);
-
-    localStorage.setItem(
-      "favorites",
-      JSON.stringify(favorites)
-    );
+    updatedFavorites = [...favorites, movie];
   }
+
+  localStorage.setItem(
+    "favorites",
+    JSON.stringify(updatedFavorites)
+  );
+
+  return !exists;
 }

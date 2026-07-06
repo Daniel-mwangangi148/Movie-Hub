@@ -160,22 +160,6 @@ function TrendingSection({ movies }) {
           >
             ▶ View Details
           </Link>
-
-          <button
-            className="
-              bg-white/20
-              hover:bg-white/30
-              backdrop-blur
-              px-8
-              py-3
-              rounded-xl
-              font-semibold
-              transition
-            "
-          >
-            ❤️ My List
-          </button>
-
         </div>
 
         {/* Navigation Dots */}
