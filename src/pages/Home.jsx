@@ -16,6 +16,7 @@ import Pagination from "../components/Pagination";
 import MovieCardSkeleton from "../components/movies/MovieCardSkeleton";
 import GenreFilter from "../components/movies/GenreFilter";
 import { useCallback } from "react";
+import TrendingSection from "../components/movies/TrendingSection";
 
 function Home() {
   const [movies, setMovies] = useState([]);
@@ -30,6 +31,7 @@ function Home() {
   const [selectedGenre, setSelectedGenre] = useState(null);
 
   const page = Number(searchParams.get("page")) || 1;
+  const [featuredMovies, setFeaturedMovies] = useState([]);
 
 
   const setPage = useCallback((newPage) => {
@@ -77,8 +79,13 @@ function Home() {
         } else {
           switch (category) {
             case "trending":
-              data = await getTrendingMovies(page);
-              break;
+            data = await getTrendingMovies(page);
+
+            if (page === 1) {
+              setFeaturedMovies(data.results.slice(0, 5));
+            }
+
+            break;
 
             case "topRated":
               data = await getTopRatedMovies(page);
@@ -123,6 +130,12 @@ function Home() {
       />
 
       <div className="max-w-7xl mx-auto px-6 py-10">
+
+        {!debouncedSearchTerm &&
+          category === "trending" &&
+          featuredMovies.length > 0 && (
+            <TrendingSection movies={featuredMovies} />
+        )}
 
         <div className="mb-10">
           <h1 className="text-5xl font-bold text-white">

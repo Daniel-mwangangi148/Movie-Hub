@@ -4,18 +4,31 @@ export function getFavorites() {
 }
 
 export function isFavorite(id) {
-  const favorites = getFavorites();
-  return favorites.includes(id);
+  return getFavorites().some((movie) => movie.id === id);
 }
 
-export function toggleFavorite(id) {
+export function toggleFavorite(movie) {
   const favorites = getFavorites();
 
-  if (favorites.includes(id)) {
-    const updated = favorites.filter((movieId) => movieId !== id);
-    localStorage.setItem("favorites", JSON.stringify(updated));
+  const exists = favorites.some(
+    (favoriteMovie) => favoriteMovie.id === movie.id
+  );
+
+  if (exists) {
+    const updated = favorites.filter(
+      (favoriteMovie) => favoriteMovie.id !== movie.id
+    );
+
+    localStorage.setItem(
+      "favorites",
+      JSON.stringify(updated)
+    );
   } else {
-    favorites.push(id);
-    localStorage.setItem("favorites", JSON.stringify(favorites));
+    favorites.push(movie);
+
+    localStorage.setItem(
+      "favorites",
+      JSON.stringify(favorites)
+    );
   }
 }

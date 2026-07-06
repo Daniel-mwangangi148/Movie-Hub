@@ -22,6 +22,13 @@ function Navbar({ searchTerm, onSearchChange }) {
           </div>
         </Link>
 
+        <Link
+          to="/favorites"
+          className="px-4 py-2 rounded-lg bg-slate-800 hover:bg-red-600 transition"
+        >
+          ❤️ Favorites
+        </Link>
+
         {/* Search */}
         <input
           type="text"

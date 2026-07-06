@@ -6,6 +6,7 @@ import {
   getSimilarMovies,
   getMovieVideos,
   getMovieCredits,
+  getMovieReviews,
 } from "../services/tmdbApi";
 
 function MovieDetails() {
@@ -16,6 +17,7 @@ function MovieDetails() {
   const [similarMovies, setSimilarMovies] = useState([]);
   const [cast, setCast] = useState([]);
   const [trailer, setTrailer] = useState(null);
+  const [reviews, setReviews] = useState([]);
   const [showTrailer, setShowTrailer] = useState(false);
   const [loading, setLoading] = useState(true);
 
@@ -39,6 +41,10 @@ function MovieDetails() {
         const videos = await getMovieVideos(id);
 
         console.log("Videos:", videos.results);
+
+        const reviewsData = await getMovieReviews(id);
+          console.log(reviewsData);
+          setReviews(reviewsData.results);
 
         // Prefer an official trailer, otherwise fall back gracefully
         const selectedTrailer =
@@ -90,6 +96,26 @@ function MovieDetails() {
     ? `https://image.tmdb.org/t/p/original${movie.backdrop_path}`
     : poster;
 
+  const budget =
+    movie.budget > 0
+      ? `$${movie.budget.toLocaleString()}`
+      : "Not Available";
+
+  const revenue =
+    movie.revenue > 0
+      ? `$${movie.revenue.toLocaleString()}`
+      : "Not Available";
+
+  const companies =
+    movie.production_companies.length > 0
+      ? movie.production_companies.map((c) => c.name).join(", ")
+      : "Not Available";
+
+  const countries =
+    movie.production_countries.length > 0
+      ? movie.production_countries.map((c) => c.name).join(", ")
+      : "Not Available";
+
   return (
     <div className="min-h-screen bg-slate-950 text-white">
 
@@ -104,9 +130,15 @@ function MovieDetails() {
 
         <div className="relative z-10 flex flex-col justify-center items-center h-full text-center px-6">
 
-          <h1 className="text-5xl md:text-7xl font-extrabold mb-4">
+          <h1 className="text-5xl md:text-7xl font-extrabold mb-3">
             {movie.title}
           </h1>
+
+          {movie.tagline && (
+            <p className="italic text-xl text-gray-300 mb-6">
+              "{movie.tagline}"
+            </p>
+          )}
 
           <p className="text-yellow-400 text-2xl mb-6">
             ⭐ {movie.vote_average.toFixed(1)}
@@ -155,20 +187,50 @@ function MovieDetails() {
             />
           </div>
 
-          <div className="md:col-span-2">
+          <div className="md:col-span-2 bg-slate-900 rounded-2xl p-8 shadow-lg">
 
-            <p className="text-gray-400 mb-3">
-              <strong>Release Date:</strong> {movie.release_date}
-            </p>
+            <div className="space-y-3 text-lg text-gray-300">
 
-            <p className="text-gray-400 mb-3">
-              <strong>Runtime:</strong> {movie.runtime} minutes
-            </p>
+              <p>
+                <strong className="text-white">Release Date:</strong>{" "}
+                {movie.release_date}
+              </p>
 
-            <p className="text-gray-400 mb-8">
-              <strong>Language:</strong>{" "}
-              {movie.original_language.toUpperCase()}
-            </p>
+              <p>
+                <strong className="text-white">Runtime:</strong>{" "}
+                {movie.runtime} minutes
+              </p>
+
+              <p>
+                <strong className="text-white">Language:</strong>{" "}
+                {movie.original_language.toUpperCase()}
+              </p>
+
+              <p>
+                <strong className="text-white">Status:</strong>{" "}
+                {movie.status}
+              </p>
+
+              <p>
+                <strong className="text-white">Budget:</strong>{" "}
+                {budget}
+              </p>
+
+              <p>
+                <strong className="text-white">Revenue:</strong>{" "}
+                {revenue}
+              </p>
+
+              <p>
+                <strong className="text-white">Production Companies:</strong>{" "}
+                {companies}
+              </p>
+
+              <p>
+                <strong className="text-white">Production Countries:</strong>{" "}
+                {countries}
+              </p>
+            </div>
 
             <h2 className="text-3xl font-bold mb-4">
               Overview
@@ -223,6 +285,69 @@ function MovieDetails() {
             })}
 
           </div>
+
+        </div>
+
+        {/* Movie Reviews */}
+        <div className="mt-20">
+
+          <h2 className="text-4xl font-bold mb-10 border-l-4 border-red-500 pl-4">
+            ⭐ User Reviews
+          </h2>
+
+          {reviews.length > 0 ? (
+            <div className="space-y-8">
+
+              {reviews.slice(0, 5).map((review) => (
+
+                <div
+                  key={review.id}
+                  className="bg-slate-900 rounded-2xl p-6 shadow-lg"
+                >
+
+                  <div className="flex justify-between items-center mb-4">
+
+                    <div>
+
+                      <h3 className="text-xl font-bold">
+                        {review.author}
+                      </h3>
+
+                      <p className="text-gray-400 text-sm">
+                        {new Date(review.created_at).toLocaleDateString()}
+                      </p>
+
+                    </div>
+
+                    {review.author_details.rating && (
+
+                      <span className="bg-yellow-500 text-black px-3 py-1 rounded-full font-bold">
+
+                        ⭐ {review.author_details.rating}/10
+
+                      </span>
+
+                    )}
+
+                  </div>
+
+                  <p className="text-gray-300 leading-8 line-clamp-6">
+                    {review.content}
+                  </p>
+
+                </div>
+
+              ))}
+
+            </div>
+
+          ) : (
+
+            <p className="text-gray-400">
+              No reviews available.
+            </p>
+
+          )}
 
         </div>
 

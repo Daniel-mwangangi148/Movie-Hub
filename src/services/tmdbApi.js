@@ -134,3 +134,16 @@ export const discoverMovies = async (genreId, page = 1) => {
 
   return response.data;
 };
+
+// Get Movie Reviews
+export const getMovieReviews = async (id, page = 1) => {
+  const response = await tmdbApi.get(`/movie/${id}/reviews`, {
+    params: {
+      api_key: API_KEY,
+      language: "en-US",
+      page,
+    },
+  });
+
+  return response.data;
+};
