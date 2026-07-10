@@ -60,6 +60,15 @@ function Favorites() {
             <MovieCard
               key={movie.id}
               movie={movie}
+              onFavoriteChange={(movieId, isFavorite) => {
+                if (!isFavorite) {
+                  setFavorites((currentFavorites) =>
+                    currentFavorites.filter(
+                      (favoriteMovie) => favoriteMovie.id !== movieId
+                    )
+                  );
+                }
+              }}
             />
           ))}
 

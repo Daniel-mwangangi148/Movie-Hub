@@ -5,7 +5,7 @@ import {
   toggleFavorite,
 } from "../../utils/favorites";
 
-function MovieCard({ movie }) {
+function MovieCard({ movie, onFavoriteChange }) {
   const location = useLocation();
 
   const poster = movie.poster_path
@@ -56,6 +56,10 @@ function MovieCard({ movie }) {
 
               const newStatus = toggleFavorite(movie);
               setFavorite(newStatus);
+
+              if (onFavoriteChange) {
+                onFavoriteChange(movie.id, newStatus);
+              }
             }}
             className="absolute top-3 right-3 text-2xl"
           >

@@ -22,10 +22,16 @@ function Home() {
   const [movies, setMovies] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  const [searchTerm, setSearchTerm] = useState("");
-  const [debouncedSearchTerm, setDebouncedSearchTerm] = useState("");
-
   const [searchParams, setSearchParams] = useSearchParams();
+
+  const [searchTerm, setSearchTerm] = useState(
+    searchParams.get("search") || ""
+  );
+
+  const [debouncedSearchTerm, setDebouncedSearchTerm] = useState(
+    searchParams.get("search") || ""
+  );
+
   const [category, setCategory] = useState("popular");
   const [genres, setGenres] = useState([]);
   const [selectedGenre, setSelectedGenre] = useState(null);
@@ -50,6 +56,38 @@ function Home() {
 
     return () => clearTimeout(timer);
   }, [searchTerm]);
+
+  // Sync search state with URL
+  <Navbar
+      searchTerm={searchTerm}
+
+      onSearchChange={(value) => {
+        setSearchTerm(value);
+
+        const params = new URLSearchParams(searchParams);
+
+        if (value.trim()) {
+          params.set("search", value);
+        } else {
+          params.delete("search");
+        }
+
+        params.set("page", 1);
+
+        setSearchParams(params);
+      }}
+
+      onClearSearch={() => {
+        setSearchTerm("");
+
+        const params = new URLSearchParams(searchParams);
+
+        params.delete("search");
+        params.set("page", 1);
+
+        setSearchParams(params);
+      }}
+    />
 
   useEffect(() => {
     async function loadGenres() {
@@ -125,7 +163,28 @@ function Home() {
         searchTerm={searchTerm}
         onSearchChange={(value) => {
           setSearchTerm(value);
-          setPage(1);
+
+          const params = new URLSearchParams(searchParams);
+
+          if (value.trim()) {
+            params.set("search", value);
+          } else {
+            params.delete("search");
+          }
+
+          params.set("page", 1);
+          setSearchParams(params);
+        }}
+
+        onClearSearch={() => {
+          setSearchTerm("");
+          setDebouncedSearchTerm("");
+
+          const params = new URLSearchParams(searchParams);
+          params.delete("search");
+          params.set("page", 1);
+
+          setSearchParams(params);
         }}
       />
 

@@ -10,32 +10,47 @@ function GenreFilter({
         🎭 Genres
       </h2>
 
-      <div className="flex flex-wrap gap-3">
+      <div className="max-w-sm">
 
-        <button
-          onClick={() => onGenreChange(null)}
-          className={`px-4 py-2 rounded-lg transition ${
-            selectedGenre === null
-              ? "bg-red-600"
-              : "bg-slate-800 hover:bg-slate-700"
-          }`}
+        <select
+          value={selectedGenre || ""}
+          onChange={(e) =>
+            onGenreChange(
+              e.target.value === ""
+                ? null
+                : Number(e.target.value)
+            )
+          }
+          className="
+            w-full
+            bg-slate-900
+            border
+            border-slate-700
+            rounded-xl
+            px-4
+            py-3
+            text-white
+            focus:outline-none
+            focus:ring-2
+            focus:ring-red-500
+            focus:border-red-500
+            transition
+            cursor-pointer
+          "
         >
-          All
-        </button>
+          <option value="">
+            🎬 All Genres
+          </option>
 
-        {genres.map((genre) => (
-          <button
-            key={genre.id}
-            onClick={() => onGenreChange(genre.id)}
-            className={`px-4 py-2 rounded-lg transition ${
-              selectedGenre === genre.id
-                ? "bg-red-600"
-                : "bg-slate-800 hover:bg-slate-700"
-            }`}
-          >
-            {genre.name}
-          </button>
-        ))}
+          {genres.map((genre) => (
+            <option
+              key={genre.id}
+              value={genre.id}
+            >
+              {genre.name}
+            </option>
+          ))}
+        </select>
 
       </div>
 
