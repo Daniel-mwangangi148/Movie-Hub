@@ -1,14 +1,28 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import MovieCard from "../components/movies/MovieCard";
-import { getFavorites } from "../utils/favorites";
+import { getUserFavorites } from "../services/favoritesService";
+import LoadingScreen from "../components/LoadingScreen";
 
 function Favorites() {
   const [favorites, setFavorites] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    setFavorites(getFavorites());
+    async function loadFavorites() {
+      const movies = await getUserFavorites();
+
+      setFavorites(movies);
+
+      setLoading(false);
+    }
+
+    loadFavorites();
   }, []);
+
+  if (loading) {
+  return <LoadingScreen />;
+}
 
   return (
     <div className="max-w-7xl mx-auto px-6 py-10">

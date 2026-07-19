@@ -57,38 +57,6 @@ function Home() {
     return () => clearTimeout(timer);
   }, [searchTerm]);
 
-  // Sync search state with URL
-  <Navbar
-      searchTerm={searchTerm}
-
-      onSearchChange={(value) => {
-        setSearchTerm(value);
-
-        const params = new URLSearchParams(searchParams);
-
-        if (value.trim()) {
-          params.set("search", value);
-        } else {
-          params.delete("search");
-        }
-
-        params.set("page", 1);
-
-        setSearchParams(params);
-      }}
-
-      onClearSearch={() => {
-        setSearchTerm("");
-
-        const params = new URLSearchParams(searchParams);
-
-        params.delete("search");
-        params.set("page", 1);
-
-        setSearchParams(params);
-      }}
-    />
-
   useEffect(() => {
     async function loadGenres() {
       try {
