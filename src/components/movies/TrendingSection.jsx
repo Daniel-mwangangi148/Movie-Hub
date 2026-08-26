@@ -43,7 +43,8 @@ function TrendingSection({ movies }) {
     <section
       className="
         relative
-        h-[125]
+        min-h-[500px]
+        md:min-h-[650px]  
         rounded-3xl
         overflow-hidden
         mb-14

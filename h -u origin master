@@ -1,0 +1,11 @@
+[33me9d2cce[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m, [m[1;31morigin/master[m[33m)[m Complete Movie Hub V1.0 authentication and favorites system
+[33m80b3b41[m FIREBASE CONFIGURATIONS
+[33mf5349b1[m Complete UI polish and movie browsing features
+[33m63b88cb[m Add trending hero carousel, top cast, movie details improvements and reviews
+[33md5e0df1[m Add polishing  details page
+[33me7735c2[m Add similar movies section to movie details page
+[33m14206e1[m Add movie details page, dark theme, search improvements, and pagination
+[33m6801a24[m Add movie details page, dark theme, search improvements, and pagination
+[33m3a36db1[m feat: add responsive movie listing and search functionality
+[33m86a76f2[m feat: add reusable movie card component
+[33md51ac02[m first version doneimproved to show the ratings and date
