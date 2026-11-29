@@ -22,57 +22,74 @@ function MovieDetails() {
   const [reviews, setReviews] = useState([]);
   const [showTrailer, setShowTrailer] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
 
   // Load the movie and its related cast, reviews, trailer, and similar titles together.
   useEffect(() => {
     async function loadMovie() {
       setLoading(true);
+      setMovie(null);
+      setLoadError("");
+      setSimilarMovies([]);
+      setCast([]);
+      setTrailer(null);
+      setReviews([]);
 
       try {
         const data = await getMovieDetails(id);
         setMovie(data);
 
-        const similar = await getSimilarMovies(id);
-        setSimilarMovies(similar.results.slice(0, 5));
-        
-        const credits = await getMovieCredits(id);
-        console.log("Credits:", credits);
-        console.log("Cast:", credits.cast);
-        
-        setCast(credits.cast.slice(0, 8));
+        // Optional movie sections can fail independently without hiding the movie itself.
+        const [similarResult, creditsResult, videosResult, reviewsResult] =
+          await Promise.allSettled([
+            getSimilarMovies(id),
+            getMovieCredits(id),
+            getMovieVideos(id),
+            getMovieReviews(id),
+          ]);
 
-        const videos = await getMovieVideos(id);
+        if (similarResult.status === "fulfilled") {
+          setSimilarMovies(similarResult.value.results?.slice(0, 5) || []);
+        }
 
-        console.log("Videos:", videos.results);
+        if (creditsResult.status === "fulfilled") {
+          setCast(creditsResult.value.cast?.slice(0, 8) || []);
+        }
 
-        const reviewsData = await getMovieReviews(id);
-          console.log(reviewsData);
-          setReviews(reviewsData.results);
+        const videos =
+          videosResult.status === "fulfilled" ? videosResult.value.results || [] : [];
+
+        if (reviewsResult.status === "fulfilled") {
+          setReviews(reviewsResult.value.results || []);
+        }
 
         // Prefer an official trailer, otherwise fall back gracefully
         const selectedTrailer =
-          videos.results.find(
+          videos.find(
             (video) =>
               video.site === "YouTube" &&
               video.type === "Trailer" &&
               video.official
           ) ||
-          videos.results.find(
+          videos.find(
             (video) =>
               video.site === "YouTube" &&
               video.type === "Trailer"
           ) ||
-          videos.results.find(
+          videos.find(
             (video) =>
               video.site === "YouTube"
           );
-
-        console.log("Selected Trailer:", selectedTrailer);
 
         setTrailer(selectedTrailer || null);
 
       } catch (error) {
         console.error(error);
+        setLoadError(
+          error.response?.status === 404
+            ? "We couldn't find that movie. It may have been removed or the link may be incorrect."
+            : "We couldn't load this movie right now. Please try again."
+        );
       } finally {
         setLoading(false);
       }
@@ -87,6 +104,23 @@ function MovieDetails() {
         <h2 className="text-2xl font-semibold">
           Loading movie...
         </h2>
+      </div>
+    );
+  }
+
+  if (!movie) {
+    return (
+      <div className="flex min-h-screen flex-col items-center justify-center bg-slate-950 px-6 text-center text-white">
+        <h1 className="text-3xl font-bold">Movie unavailable</h1>
+        <p className="mt-3 max-w-md text-gray-400">
+          {loadError || "We couldn't find that movie."}
+        </p>
+        <Link
+          to="/"
+          className="mt-8 rounded-xl bg-red-600 px-6 py-3 font-semibold transition hover:bg-red-700"
+        >
+          Back to movies
+        </Link>
       </div>
     );
   }
