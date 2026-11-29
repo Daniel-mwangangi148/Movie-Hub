@@ -3,6 +3,7 @@ import { useAuth } from "../context/AuthContext";
 import LoadingScreen from "./LoadingScreen";
 
 function ProtectedRoute({ children }) {
+  // Check the saved sign-in state before showing a members-only page.
   const { user, loading } = useAuth();
 
   if (loading) {

@@ -1,6 +1,8 @@
 function Notification({ message, type = "info" }) {
+  // Render nothing when there is no message to show.
   if (!message) return null;
 
+  // Match the notice colors to whether the message is informational or an outcome.
   const styles = {
     info: "bg-blue-900/30 border-blue-500 text-blue-300",
     success: "bg-green-900/30 border-green-500 text-green-300",

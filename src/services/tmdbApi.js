@@ -2,11 +2,12 @@ import axios from "axios";
 
 const API_KEY = import.meta.env.VITE_TMDB_API_KEY;
 
+// Reuse one TMDB connection for every movie request.
 const tmdbApi = axios.create({
   baseURL: "https://api.themoviedb.org/3",
 });
 
-// Get Popular Movies
+// Load one page of popular movie results.
 export const getPopularMovies = async (page = 1) => {
   const response = await tmdbApi.get("/movie/popular", {
     params: {
@@ -18,7 +19,7 @@ export const getPopularMovies = async (page = 1) => {
   return response.data;
 };
 
-// Search Movies
+// Search the catalog by title and return the requested page.
 export const searchMovies = async (query, page = 1) => {
   const response = await tmdbApi.get("/search/movie", {
     params: {
@@ -31,7 +32,7 @@ export const searchMovies = async (query, page = 1) => {
   return response.data;
 };
 
-// Get Movie Details
+// Load the full information for one movie.
 export const getMovieDetails = async (id) => {
   const response = await tmdbApi.get(`/movie/${id}`, {
     params: {
@@ -42,7 +43,7 @@ export const getMovieDetails = async (id) => {
   return response.data;
 };
 
-// Get Similar Movies
+// Find titles TMDB recommends as similar to this movie.
 export const getSimilarMovies = async (id) => {
   const response = await tmdbApi.get(`/movie/${id}/similar`, {
     params: {
@@ -53,7 +54,7 @@ export const getSimilarMovies = async (id) => {
   return response.data;
 };
 
-// Get Movie Videos (Trailers)
+// Load available videos so the detail page can choose a trailer.
 export const getMovieVideos = async (id) => {
   const response = await tmdbApi.get(`/movie/${id}/videos`, {
     params: {
@@ -64,7 +65,7 @@ export const getMovieVideos = async (id) => {
   return response.data;
 };
 
-// Get Movie Credits (Cast)
+// Load cast and crew information for the detail page.
 export const getMovieCredits = async (id) => {
   const response = await tmdbApi.get(`/movie/${id}/credits`, {
     params: {
@@ -75,7 +76,7 @@ export const getMovieCredits = async (id) => {
   return response.data;
 };
 
-// Get Trending Movies
+// Load movies that TMDB marks as trending today.
 export const getTrendingMovies = async (page = 1) => {
   const response = await tmdbApi.get("/trending/movie/day", {
     params: {
@@ -87,7 +88,7 @@ export const getTrendingMovies = async (page = 1) => {
   return response.data;
 };
 
-// Get Top Rated Movies
+// Load the catalog's highest-rated movies.
 export const getTopRatedMovies = async (page = 1) => {
   const response = await tmdbApi.get("/movie/top_rated", {
     params: {
@@ -99,7 +100,7 @@ export const getTopRatedMovies = async (page = 1) => {
   return response.data;
 };
 
-// Get Upcoming Movies
+// Load movies that are scheduled to come out soon.
 export const getUpcomingMovies = async (page = 1) => {
   const response = await tmdbApi.get("/movie/upcoming", {
     params: {
@@ -111,7 +112,7 @@ export const getUpcomingMovies = async (page = 1) => {
   return response.data;
 };
 
-// Get All Movie Genres
+// Load TMDB's available movie genres for the filter menu.
 export const getGenres = async () => {
   const response = await tmdbApi.get("/genre/movie/list", {
     params: {
@@ -122,7 +123,7 @@ export const getGenres = async () => {
   return response.data;
 };
 
-// Discover Movies by Genre
+// Find movies tagged with the selected genre.
 export const discoverMovies = async (genreId, page = 1) => {
   const response = await tmdbApi.get("/discover/movie", {
     params: {
@@ -135,7 +136,7 @@ export const discoverMovies = async (genreId, page = 1) => {
   return response.data;
 };
 
-// Get Movie Reviews
+// Load English-language reviews for the selected movie.
 export const getMovieReviews = async (id, page = 1) => {
   const response = await tmdbApi.get(`/movie/${id}/reviews`, {
     params: {

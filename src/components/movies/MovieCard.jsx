@@ -11,6 +11,7 @@ import {
 } from "../../services/favoritesService";
 
 function MovieCard({ movie, onFavoriteChange }) {
+  // Prepare the display details and check whether this movie is already saved.
   const location = useLocation();
   const { user } = useAuth();
 
@@ -32,6 +33,7 @@ function MovieCard({ movie, onFavoriteChange }) {
   const [favoriteLoading, setFavoriteLoading] = useState(false);
   const [notification, setNotification] = useState("");
   
+  // Load the current user's saved list so the heart button starts in the right state.
   useEffect(() => {
     async function checkFavorite() {
       if (!user) {
@@ -49,6 +51,7 @@ function MovieCard({ movie, onFavoriteChange }) {
     checkFavorite();
   }, [movie.id, user]);
 
+  // Link the poster and title to the details page, with a separate favorite action.
   return (
      <>
     <Notification

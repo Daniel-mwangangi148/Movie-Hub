@@ -4,12 +4,14 @@ import { useState } from "react";
 import Icon from "../components/Icon";
 
 function VerifyEmail() {
+    // Recover the address passed from login and track the resend request.
     const location = useLocation();
 
     const email = location.state?.email; 
     const [message, setMessage] = useState("");
     const [loading, setLoading] = useState(false);
 
+    // Request another verification email and explain whether it was sent.
     const handleResendEmail = async () => {
     try {
         setLoading(true);
@@ -31,6 +33,7 @@ function VerifyEmail() {
     }
     };
 
+  // Explain the verification steps and let the visitor request another email.
   return (
     <div className="min-h-screen bg-slate-950 flex items-center justify-center px-6">
 

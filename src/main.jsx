@@ -6,6 +6,7 @@ import { AuthProvider } from "./context/AuthContext";
 import { FavoritesProvider } from "./context/FavoritesContext";
 import { ThemeProvider } from "./context/ThemeContext";
 
+// Share account, favorite, and theme state with all screens in the app.
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <ThemeProvider>

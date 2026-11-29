@@ -3,9 +3,11 @@ import { Link } from "react-router-dom";
 import Icon from "../Icon";
 
 function TrendingSection({ movies }) {
+  // Track which featured title is visible in the rotating banner.
   const [currentIndex, setCurrentIndex] = useState(0);
   const [showControls, setShowControls] = useState(false);
 
+  // Restart the banner at the first title when its movie list changes.
   useEffect(() => {
     if (!movies.length) return;
 
@@ -28,6 +30,7 @@ function TrendingSection({ movies }) {
     ? `https://image.tmdb.org/t/p/original${movie.backdrop_path}`
     : "";
 
+  // Wrap around so the banner can move past either end of the list.
   const previousMovie = () => {
     setCurrentIndex((prev) =>
       prev === 0 ? movies.length - 1 : prev - 1
@@ -40,6 +43,7 @@ function TrendingSection({ movies }) {
     );
   };
 
+  // Show the selected featured movie with controls for moving through the list.
   return (
     <section
       className="

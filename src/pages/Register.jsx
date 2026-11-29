@@ -5,6 +5,7 @@ import Icon from "../components/Icon";
 
 function Register() {
 
+    // Keep field values and validation feedback together while the form is filled out.
     const navigate = useNavigate();
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
@@ -17,6 +18,7 @@ function Register() {
     const [error, setError] = useState("");
     const [serverError, setServerError] = useState("");
     const [success, setSuccess] = useState("");
+    // Check required fields and password rules before contacting Firebase.
     const validateForm = () => {
         const newErrors = {};
 
@@ -55,6 +57,7 @@ function Register() {
         return Object.keys(newErrors).length === 0;
     };
 
+    // Create the account, then show the user what to do next.
     const handleRegister = async (e) => {
     e.preventDefault();
 
@@ -155,7 +158,8 @@ function Register() {
         passwordChecks.special &&
         password === confirmPassword;
 
-  return (
+    // Group the account fields and validation feedback into one registration screen.
+    return (
     <div className="min-h-screen bg-slate-950 flex items-center justify-center px-6">
 
       <div className="w-full max-w-md bg-slate-900 rounded-2xl p-8 shadow-xl">

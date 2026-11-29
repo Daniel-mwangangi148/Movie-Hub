@@ -8,6 +8,7 @@ import {
 } from "../services/authService";
 
 function Login() {
+  // Keep the form fields and feedback messages ready for the sign-in actions.
   // Navigation
   const navigate = useNavigate();
 
@@ -21,6 +22,7 @@ function Login() {
   const [serverError, setServerError] = useState("");
 
   // Handle Email/Password Login
+  // Sign in with email, then ask unverified users to check their inbox first.
   const handleLogin = async (e) => {
     e.preventDefault();
 
@@ -92,6 +94,7 @@ function Login() {
   };
 
   // Handle Google Login
+  // Let Firebase handle the Google sign-in window and its result.
   const handleGoogleLogin = async () => {
     setServerError("");
 
@@ -112,6 +115,7 @@ function Login() {
     }
   };
 
+  // Show the email form and alternate Google sign-in action.
   return (
     <div className="min-h-screen bg-slate-950 flex items-center justify-center px-6">
 

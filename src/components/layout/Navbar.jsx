@@ -10,11 +10,13 @@ function Navbar({
   onSearchChange,
   onClearSearch,
 }) {
+  // Read the signed-in account and theme so the header can show the right menu actions.
   const { user } = useAuth();
   const { theme, toggleTheme } = useTheme();
 
   const [showMenu, setShowMenu] = useState(false);
   const menuRef = useRef(null);
+  // Use the account's initials when there is no profile photo.
   const initials = user?.displayName
     ? user.displayName
         .split(" ")
@@ -23,6 +25,7 @@ function Navbar({
         .toUpperCase()
     : user?.email?.charAt(0).toUpperCase();
 
+  // Sign out and close the profile menu once Firebase confirms it.
   const handleLogout = async () => {
     try {
       await logoutUser();
@@ -32,6 +35,7 @@ function Navbar({
     }
   };
 
+  // Close the profile menu when the visitor clicks outside it.
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (
@@ -55,6 +59,7 @@ function Navbar({
     };
   }, []);
 
+  // Keep search and account actions together in the app's main navigation.
   return (
     <nav className="sticky top-0 z-50 bg-slate-950 border-b border-slate-800 shadow-lg">
       <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">

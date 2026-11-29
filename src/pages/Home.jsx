@@ -20,6 +20,7 @@ import TrendingSection from "../components/movies/TrendingSection";
 import Icon from "../components/Icon";
 
 function Home() {
+  // Keep the movie list, filters, and featured picks in state as the visitor browses.
   const [movies, setMovies] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -41,6 +42,7 @@ function Home() {
   const [featuredMovies, setFeaturedMovies] = useState([]);
 
 
+  // Store the current page in the URL so refreshes keep the same results page.
   const setPage = useCallback((newPage) => {
     const params = new URLSearchParams(searchParams);
     params.set("page", newPage);
@@ -50,6 +52,7 @@ function Home() {
   const [totalPages, setTotalPages] = useState(1);
 
   // Debounce Search
+  // Load genres once so the filter can show the options TMDB provides.
   useEffect(() => {
     const timer = setTimeout(() => {
       setDebouncedSearchTerm(searchTerm);
@@ -58,6 +61,7 @@ function Home() {
     return () => clearTimeout(timer);
   }, [searchTerm]);
 
+  // Wait briefly after typing so we do not send a search request for every keystroke.
   useEffect(() => {
     async function loadGenres() {
       try {
@@ -72,6 +76,7 @@ function Home() {
   }, []);
 
   // Fetch Movies
+  // Fetch the list that matches the search, category, genre, and page selection.
   useEffect(() => {
     async function loadMovies() {
       setLoading(true);
@@ -119,6 +124,7 @@ function Home() {
     loadMovies();
   }, [debouncedSearchTerm, page, category, selectedGenre]);
 
+  // Give the heading a friendly name for the current category.
   const categoryTitles = {
   trending: "Trending Movies",
   popular: "Popular Movies",
@@ -126,6 +132,7 @@ function Home() {
   upcoming: "Upcoming Movies",
 };
 
+  // Assemble the landing page from the banner, filters, movie cards, and page controls.
   return (
     <>
       <Navbar

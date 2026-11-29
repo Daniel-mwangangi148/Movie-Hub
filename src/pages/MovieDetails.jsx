@@ -11,6 +11,7 @@ import {
 import Icon from "../components/Icon";
 
 function MovieDetails() {
+  // Read the movie ID from the address and keep each detail section in state.
   const { id } = useParams();
   const location = useLocation();
 
@@ -22,6 +23,7 @@ function MovieDetails() {
   const [showTrailer, setShowTrailer] = useState(false);
   const [loading, setLoading] = useState(true);
 
+  // Load the movie and its related cast, reviews, trailer, and similar titles together.
   useEffect(() => {
     async function loadMovie() {
       setLoading(true);
@@ -89,6 +91,7 @@ function MovieDetails() {
     );
   }
 
+  // Prepare display values and fallbacks for details that may be missing from TMDB.
   const poster = movie.poster_path
     ? `https://image.tmdb.org/t/p/w500${movie.poster_path}`
     : "https://via.placeholder.com/500x750?text=No+Image";
@@ -117,6 +120,7 @@ function MovieDetails() {
       ? movie.production_countries.map((c) => c.name).join(", ")
       : "Not Available";
 
+  // Present the movie overview first, followed by its videos, reviews, and similar titles.
   return (
     <div className="min-h-screen bg-slate-950 text-white">
 

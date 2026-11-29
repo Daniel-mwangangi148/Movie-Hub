@@ -4,11 +4,13 @@ import { resetPassword } from "../services/authService";
 import Icon from "../components/Icon";
 
 function ForgotPassword() {
+  // Keep the email field and request status for the reset form.
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
+  // Ask Firebase to email a password reset link and show the result.
   const handleResetPassword = async () => {
     if (!email.trim()) {
       setError("Please enter your email address.");

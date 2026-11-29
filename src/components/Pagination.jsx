@@ -1,4 +1,5 @@
 function Pagination({ page, totalPages, setPage }) {
+  // Disable the arrows at either end so users cannot leave the available pages.
   return (
     <div className="flex justify-center items-center gap-6 mt-12">
 

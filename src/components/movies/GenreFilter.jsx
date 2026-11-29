@@ -5,6 +5,8 @@ function GenreFilter({
   selectedGenre,
   onGenreChange,
 }) {
+  // Keep genre selection in the parent so it can refresh the movie results.
+  // Show the available genres and pass each choice back to the movie list.
   return (
     <div className="mb-10">
 

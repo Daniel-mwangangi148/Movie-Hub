@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 
 function NotFound() {
+  // Give visitors a clear way back when a route does not exist.
+  // Keep the recovery link prominent so a broken URL is easy to leave.
   return (
     <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center px-6 text-center">
 

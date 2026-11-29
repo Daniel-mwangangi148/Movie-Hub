@@ -1,6 +1,7 @@
 import Icon from "./Icon";
 
 function LoadingScreen() {
+  // Use a full-page loader while the app is restoring a session or opening a route.
   return (
     <div
       className="
@@ -13,17 +14,17 @@ function LoadingScreen() {
         text-white
       "
     >
-      {/* Logo */}
+      {/* Brand mark stays visible while the full page is loading. */}
       <div className="mb-4 text-red-500 animate-bounce">
         <Icon name="film" size={56} />
       </div>
 
-      {/* App name */}
+      {/* Name the app so the loading screen still feels connected to the page. */}
       <h1 className="text-3xl font-bold mb-3">
         Movie Hub
       </h1>
 
-      {/* Spinner */}
+      {/* Animated ring shows that the app is still working. */}
       <div
         className="
           w-12
@@ -36,7 +37,7 @@ function LoadingScreen() {
         "
       />
 
-      {/* Loading text */}
+      {/* Short status text explains why the page has not appeared yet. */}
       <p className="mt-5 text-gray-400">
         Loading amazing movies...
       </p>

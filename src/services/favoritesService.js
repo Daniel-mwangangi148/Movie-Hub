@@ -8,6 +8,7 @@ import {
 
 import { auth, db } from "../firebase/firebase";
 
+// Save each user's favorites in their own Firestore collection.
 // Save a favorite
 export async function addFavorite(movie) {
   const user = auth.currentUser;
@@ -45,6 +46,7 @@ export async function removeFavorite(movieId) {
 
 // Get all favorites
 export async function getUserFavorites() {
+  // Avoid a database request when nobody is signed in.
   const user = auth.currentUser;
 
   if (!user) return [];

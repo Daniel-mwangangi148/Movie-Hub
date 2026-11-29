@@ -1,3 +1,4 @@
+// Draw the app's icons as small SVG shapes so no emoji or image file is needed.
 const paths = {
   film: <><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M7 3v18M17 3v18M3 8h4m-4 8h4m10-8h4m-4 8h4" /></>,
   user: <><circle cx="12" cy="8" r="4" /><path d="M5 21v-2a7 7 0 0 1 14 0v2" /></>,
@@ -22,6 +23,7 @@ const paths = {
 };
 
 function Icon({ name, size = 20, className = "", filled = false }) {
+  // Use the requested icon, with the film icon as a safe default.
   return (
     <svg
       aria-hidden="true"

@@ -1,5 +1,6 @@
 @import "tailwindcss";
 
+/* These overrides give Tailwind's dark-first colors readable light-mode equivalents. */
 [data-theme="light"] {
   color-scheme: light;
   background-color: #f8fafc;

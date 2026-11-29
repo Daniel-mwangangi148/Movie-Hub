@@ -5,10 +5,12 @@ import { getUserFavorites } from "../services/favoritesService";
 import LoadingScreen from "../components/LoadingScreen";
 
 function Favorites() {
+  // Load the signed-in user's saved movies when this page opens.
   const [favorites, setFavorites] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    // Fetch the saved movies once when the favorites page is opened.
     async function loadFavorites() {
       const movies = await getUserFavorites();
 

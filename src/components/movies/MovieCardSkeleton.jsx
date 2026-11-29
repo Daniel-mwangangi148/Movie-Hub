@@ -1,4 +1,5 @@
 function MovieCardSkeleton() {
+  // Match the movie card shape while its poster and details are loading.
   return (
     <div className="bg-slate-900 rounded-2xl overflow-hidden animate-pulse">
 

@@ -12,11 +12,13 @@ import ForgotPassword from "./pages/ForgotPassword";
 import { useTheme } from "./context/themeStore";
 
 function App() {
+  // Read the current theme so the matching colors apply to every page.
   const { theme } = useTheme();
 
   return (
     <div data-theme={theme} className="min-h-screen bg-slate-950 text-white">
       <BrowserRouter>
+        {/* Keep page paths in one place, with guards around account-only pages. */}
         <Routes>
           <Route path="/" element={<Home />} />
 
