@@ -9,10 +9,13 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import GuestRoute from "./components/GuestRoute";
 import VerifyEmail from "./pages/VerifyEmail";
 import ForgotPassword from "./pages/ForgotPassword";
+import { useTheme } from "./context/themeStore";
 
 function App() {
+  const { theme } = useTheme();
+
   return (
-    <div className="min-h-screen bg-slate-950 text-white">
+    <div data-theme={theme} className="min-h-screen bg-slate-950 text-white">
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Home />} />

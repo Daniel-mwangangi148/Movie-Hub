@@ -2,6 +2,8 @@ import { Link } from "react-router-dom";
 import { useState, useEffect, useRef } from "react";
 import { useAuth } from "../../context/AuthContext";
 import { logoutUser } from "../../services/authService";
+import Icon from "../Icon";
+import { useTheme } from "../../context/themeStore";
 
 function Navbar({
   searchTerm,
@@ -9,6 +11,7 @@ function Navbar({
   onClearSearch,
 }) {
   const { user } = useAuth();
+  const { theme, toggleTheme } = useTheme();
 
   const [showMenu, setShowMenu] = useState(false);
   const menuRef = useRef(null);
@@ -61,7 +64,7 @@ function Navbar({
           to="/"
           className="flex items-center gap-3"
         >
-          <span className="text-3xl">🎬</span>
+          <Icon name="film" size={32} className="text-red-500" />
 
           <div>
             <h1 className="text-2xl font-bold text-white">
@@ -117,7 +120,7 @@ function Navbar({
                 text-xl
               "
             >
-              ✕
+              <Icon name="close" size={18} />
             </button>
           )}
 
@@ -167,7 +170,7 @@ function Navbar({
                           initials
                       )
                   ) : (
-                      "👤"
+                      <Icon name="user" />
                   )}
 
               </div>
@@ -229,6 +232,14 @@ function Navbar({
                 >
                   Register
                 </Link>
+                <button
+                  type="button"
+                  onClick={toggleTheme}
+                  aria-pressed={theme === "light"}
+                  className="w-full text-left px-5 py-4 hover:bg-slate-800 transition"
+                >
+                  <span className="inline-flex items-center gap-3"><Icon name={theme === "dark" ? "sun" : "moon"} size={18} /> Switch to {theme === "dark" ? "light" : "dark"} mode</span>
+                </button>
               </div>
             ) : (
               <div
@@ -296,7 +307,7 @@ function Navbar({
                     transition
                   "
                 >
-                  ❤️ Favorites
+                  <span className="inline-flex items-center gap-3"><Icon name="heart" size={18} /> Favorites</span>
                 </Link>
 
                 {/* Future Items */}
@@ -311,21 +322,16 @@ function Navbar({
                     cursor-not-allowed
                   "
                 >
-                  👤 Profile (Coming Soon)
+                  <span className="inline-flex items-center gap-3"><Icon name="user" size={18} /> Profile (Coming Soon)</span>
                 </button>
 
                 <button
-                  disabled
-                  className="
-                    w-full
-                    text-left
-                    px-5
-                    py-4
-                    text-gray-500
-                    cursor-not-allowed
-                  "
+                  type="button"
+                  onClick={toggleTheme}
+                  aria-pressed={theme === "light"}
+                  className="w-full text-left px-5 py-4 hover:bg-slate-800 transition"
                 >
-                  ⚙️ Settings (Coming Soon)
+                  <span className="inline-flex items-center gap-3"><Icon name={theme === "dark" ? "sun" : "moon"} size={18} /> Switch to {theme === "dark" ? "light" : "dark"} mode</span>
                 </button>
 
                 {/* Logout */}
@@ -340,7 +346,7 @@ function Navbar({
                     transition
                   "
                 >
-                  🚪 Logout
+                  <span className="inline-flex items-center gap-3"><Icon name="logout" size={18} /> Logout</span>
                 </button>
               </div>
             )

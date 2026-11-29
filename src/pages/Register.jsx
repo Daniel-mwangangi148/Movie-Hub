@@ -1,6 +1,7 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { registerUser } from "../services/authService";
+import Icon from "../components/Icon";
 
 function Register() {
 
@@ -161,7 +162,7 @@ function Register() {
 
         <div className="text-center mb-8">
           <h1 className="text-4xl font-bold text-white">
-            🎬 Movie Hub
+            <span className="inline-flex items-center gap-2"><Icon name="film" className="text-red-500" /> Movie Hub</span>
           </h1>
 
           <p className="text-gray-400 mt-3">
@@ -314,7 +315,7 @@ function Register() {
                         text-xl
                     "
                 >
-                    {showPassword ? "🙈" : "👁️"}
+                    <Icon name={showPassword ? "eyeOff" : "eye"} />
                 </button>
 
             </div>
@@ -415,7 +416,7 @@ function Register() {
                         text-xl
                     "
                 >
-                    {showConfirmPassword ? "🙈" : "👁️"}
+                    <Icon name={showConfirmPassword ? "eyeOff" : "eye"} />
                 </button>
             </div>
 
@@ -444,7 +445,7 @@ function Register() {
         {success && (
             <div className="bg-green-900/30 border border-green-600 rounded-lg p-4">
                 <p className="font-semibold text-green-300">
-                🎉 Account Created Successfully!
+                Account Created Successfully!
                 </p>
 
                 <p className="text-green-200 text-sm mt-1">

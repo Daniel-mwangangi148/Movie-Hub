@@ -8,6 +8,7 @@ import {
   getMovieCredits,
   getMovieReviews,
 } from "../services/tmdbApi";
+import Icon from "../components/Icon";
 
 function MovieDetails() {
   const { id } = useParams();
@@ -128,7 +129,7 @@ function MovieDetails() {
       >
         <div className="absolute inset-0 bg-black/70"></div>
 
-        <div className="relative z-10 flex flex-col justify-center items-center h-full text-center px-6">
+        <div className="relative z-10 flex flex-col justify-center items-center h-full text-center px-6 theme-image-hero">
 
           <h1 className="text-5xl md:text-7xl font-extrabold mb-3">
             {movie.title}
@@ -140,8 +141,8 @@ function MovieDetails() {
             </p>
           )}
 
-          <p className="text-yellow-400 text-2xl mb-6">
-            ⭐ {movie.vote_average.toFixed(1)}
+          <p className="text-yellow-400 text-2xl mb-6 inline-flex items-center gap-2">
+            <Icon name="star" filled /> {movie.vote_average.toFixed(1)}
           </p>
 
           <div className="flex flex-wrap justify-center gap-3 mb-8">
@@ -160,7 +161,7 @@ function MovieDetails() {
               onClick={() => setShowTrailer(true)}
               className="bg-red-600 hover:bg-red-700 px-8 py-4 rounded-xl text-lg font-bold transition"
             >
-              ▶ Watch Trailer
+              <span className="inline-flex items-center gap-2"><Icon name="play" /> Watch Trailer</span>
             </button>
           )}
 
@@ -249,7 +250,7 @@ function MovieDetails() {
         <div className="mt-20">
 
           <h2 className="text-4xl font-bold mb-10 border-l-4 border-red-500 pl-4">
-            🎭 Top Cast
+            Top Cast
           </h2>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-8 gap-6">
@@ -292,7 +293,7 @@ function MovieDetails() {
         <div className="mt-20">
 
           <h2 className="text-4xl font-bold mb-10 border-l-4 border-red-500 pl-4">
-            ⭐ User Reviews
+            User Reviews
           </h2>
 
           {reviews.length > 0 ? (
@@ -323,7 +324,7 @@ function MovieDetails() {
 
                       <span className="bg-yellow-500 text-black px-3 py-1 rounded-full font-bold">
 
-                        ⭐ {review.author_details.rating}/10
+                        <span className="inline-flex items-center gap-1"><Icon name="star" size={16} filled /> {review.author_details.rating}/10</span>
 
                       </span>
 
@@ -355,7 +356,7 @@ function MovieDetails() {
         <div className="mt-20">
 
           <h2 className="text-4xl font-bold mb-10 border-l-4 border-red-500 pl-4">
-            🎬 You May Also Like
+            You May Also Like
           </h2>
 
           {similarMovies.length > 0 ? (

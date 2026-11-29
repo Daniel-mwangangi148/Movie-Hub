@@ -1,6 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 import { resendVerificationEmail } from "../services/authService";
 import { useState } from "react";
+import Icon from "../components/Icon";
 
 function VerifyEmail() {
     const location = useLocation();
@@ -48,7 +49,7 @@ function VerifyEmail() {
       >
         {/* Logo */}
         <div className="mb-6">
-          <span className="text-6xl">🎬</span>
+          <Icon name="film" size={56} className="text-red-500" />
 
           <h1 className="text-4xl font-bold text-white mt-3">
             MOVIE HUB

@@ -1,5 +1,6 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
+import Icon from "../components/Icon";
 import {
   loginUser,
   loginWithGoogle,
@@ -118,7 +119,7 @@ function Login() {
 
         <div className="text-center mb-8">
           <h1 className="text-4xl font-bold text-white">
-            🎬 Movie Hub
+            <span className="inline-flex items-center gap-2"><Icon name="film" className="text-red-500" /> Movie Hub</span>
           </h1>
 
           <p className="text-gray-400 mt-3">
@@ -199,7 +200,7 @@ function Login() {
                       text-xl
                   "
               >
-                  {showPassword ? "🙈" : "👁️"}
+                  <Icon name={showPassword ? "eyeOff" : "eye"} />
               </button>
 
           </div>

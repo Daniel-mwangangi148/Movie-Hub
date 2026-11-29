@@ -1,3 +1,5 @@
+import Icon from "../Icon";
+
 function GenreFilter({
   genres,
   selectedGenre,
@@ -6,8 +8,8 @@ function GenreFilter({
   return (
     <div className="mb-10">
 
-      <h2 className="text-2xl font-bold mb-4">
-        🎭 Genres
+      <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
+        <Icon name="cast" className="text-red-500" /> Genres
       </h2>
 
       <div className="max-w-sm">
@@ -39,7 +41,7 @@ function GenreFilter({
           "
         >
           <option value="">
-            🎬 All Genres
+            All Genres
           </option>
 
           {genres.map((genre) => (

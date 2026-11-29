@@ -2,6 +2,7 @@ import { Link, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { useAuth } from "../../context/AuthContext";
 import Notification from "../Notification";
+import Icon from "../Icon";
 
 import {
   addFavorite,
@@ -73,7 +74,7 @@ function MovieCard({ movie, onFavoriteChange }) {
 
           {/* Rating */}
           <div className="absolute top-3 left-3 bg-yellow-400 text-black px-3 py-1 rounded-full text-sm font-bold shadow">
-            ⭐ {rating}
+            <span className="inline-flex items-center gap-1"><Icon name="star" size={14} filled /> {rating}</span>
           </div>
 
           {/* Favorite */}
@@ -135,12 +136,12 @@ function MovieCard({ movie, onFavoriteChange }) {
                           disabled:cursor-not-allowed
                           disabled:opacity-70
                       "
+            aria-label={favorite ? "Remove from favorites" : "Add to favorites"}
+            title={favorite ? "Remove from favorites" : "Add to favorites"}
           >
             {favoriteLoading
-                ? "⏳"
-                : favorite
-                ? "❤️"
-                : "🤍"}
+                ? <Icon name="spinner" className="animate-spin" />
+                : <Icon name="heart" filled={favorite} className={favorite ? "text-red-500" : "text-white"} />}
           </button>
 
         </div>
@@ -153,7 +154,7 @@ function MovieCard({ movie, onFavoriteChange }) {
           </h2>
 
           <p className="text-gray-400 mt-3">
-            📅 {releaseDate}
+            <span className="inline-flex items-center gap-2"><Icon name="calendar" size={16} /> {releaseDate}</span>
           </p>
 
         </div>

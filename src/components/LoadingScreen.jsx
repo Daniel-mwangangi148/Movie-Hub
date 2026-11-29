@@ -1,3 +1,5 @@
+import Icon from "./Icon";
+
 function LoadingScreen() {
   return (
     <div
@@ -12,8 +14,8 @@ function LoadingScreen() {
       "
     >
       {/* Logo */}
-      <div className="text-6xl mb-4 animate-bounce">
-        🎬
+      <div className="mb-4 text-red-500 animate-bounce">
+        <Icon name="film" size={56} />
       </div>
 
       {/* App name */}

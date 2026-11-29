@@ -17,6 +17,7 @@ import MovieCardSkeleton from "../components/movies/MovieCardSkeleton";
 import GenreFilter from "../components/movies/GenreFilter";
 import { useCallback } from "react";
 import TrendingSection from "../components/movies/TrendingSection";
+import Icon from "../components/Icon";
 
 function Home() {
   const [movies, setMovies] = useState([]);
@@ -119,10 +120,10 @@ function Home() {
   }, [debouncedSearchTerm, page, category, selectedGenre]);
 
   const categoryTitles = {
-  trending: "🔥 Trending Movies",
-  popular: "⭐ Popular Movies",
-  topRated: "🏆 Top Rated Movies",
-  upcoming: "🎥 Upcoming Movies",
+  trending: "Trending Movies",
+  popular: "Popular Movies",
+  topRated: "Top Rated Movies",
+  upcoming: "Upcoming Movies",
 };
 
   return (
@@ -167,7 +168,7 @@ function Home() {
         <div className="mb-10">
           <h1 className="text-5xl font-bold text-white">
             {debouncedSearchTerm
-              ? `🔍 Search Results`
+              ? "Search Results"
               : categoryTitles[category]}
           </h1>
 
@@ -194,7 +195,7 @@ function Home() {
                 : "bg-slate-800 hover:bg-slate-700"
             }`}
           >
-            🔥 Trending
+            <span className="inline-flex items-center gap-2"><Icon name="flame" size={18} /> Trending</span>
           </button>
 
           <button
@@ -209,7 +210,7 @@ function Home() {
                 : "bg-slate-800 hover:bg-slate-700"
             }`}
           >
-            ⭐ Popular
+            <span className="inline-flex items-center gap-2"><Icon name="star" size={18} /> Popular</span>
           </button>
 
           <button
@@ -224,7 +225,7 @@ function Home() {
                 : "bg-slate-800 hover:bg-slate-700"
             }`}
           >
-            🏆 Top Rated
+            <span className="inline-flex items-center gap-2"><Icon name="award" size={18} /> Top Rated</span>
           </button>
 
           <button
@@ -239,7 +240,7 @@ function Home() {
                 : "bg-slate-800 hover:bg-slate-700"
             }`}
           >
-            🎥 Upcoming
+            <span className="inline-flex items-center gap-2"><Icon name="calendar" size={18} /> Upcoming</span>
           </button>
 
         </div>

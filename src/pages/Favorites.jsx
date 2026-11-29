@@ -46,8 +46,8 @@ function Favorites() {
             ← Back to Home
         </Link>
 
-      <h1 className="text-5xl font-bold mb-3">
-        ❤️ My Favorites
+      <h1 className="text-5xl font-bold mb-3 flex items-center gap-3">
+        <Icon name="heart" filled className="text-red-500" /> My Favorites
       </h1>
 
       <p className="text-gray-400 mb-10">
@@ -94,3 +94,4 @@ function Favorites() {
 }
 
 export default Favorites;
+import Icon from "../components/Icon";

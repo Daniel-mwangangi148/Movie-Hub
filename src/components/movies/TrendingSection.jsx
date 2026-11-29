@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import Icon from "../Icon";
 
 function TrendingSection({ movies }) {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -111,8 +112,8 @@ function TrendingSection({ movies }) {
       {/* Hero Content */}
       <div className="relative z-10 h-full flex flex-col justify-end p-10 md:p-16">
 
-        <span className="text-red-500 font-bold text-xl mb-4">
-          🔥 Trending This Week
+        <span className="text-red-500 font-bold text-xl mb-4 flex items-center gap-2">
+          <Icon name="flame" /> Trending This Week
         </span>
 
         <h2 className="text-5xl md:text-7xl font-extrabold max-w-3xl mb-5">
@@ -122,8 +123,8 @@ function TrendingSection({ movies }) {
         {/* Movie Stats */}
         <div className="flex flex-wrap items-center gap-5 mb-6 text-lg">
 
-          <span className="text-yellow-400 font-semibold">
-            ⭐ {movie.vote_average.toFixed(1)}
+          <span className="text-yellow-400 font-semibold inline-flex items-center gap-1">
+            <Icon name="star" size={18} filled /> {movie.vote_average.toFixed(1)}
           </span>
 
           <span className="text-gray-300">
@@ -149,6 +150,7 @@ function TrendingSection({ movies }) {
 
           <Link
             to={`/movie/${movie.id}`}
+            state={{ from: "/?category=trending" }}
             className="
               bg-red-600
               hover:bg-red-700
@@ -159,7 +161,7 @@ function TrendingSection({ movies }) {
               transition
             "
           >
-            ▶ View Details
+            <span className="inline-flex items-center gap-2"><Icon name="play" size={18} /> View Details</span>
           </Link>
         </div>
 

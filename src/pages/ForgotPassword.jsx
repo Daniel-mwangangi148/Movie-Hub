@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { resetPassword } from "../services/authService";
+import Icon from "../components/Icon";
 
 function ForgotPassword() {
   const [email, setEmail] = useState("");
@@ -53,7 +54,7 @@ function ForgotPassword() {
       >
         {/* Logo */}
         <div className="mb-6">
-          <span className="text-6xl">🎬</span>
+          <Icon name="film" size={56} className="text-red-500" />
 
           <h1 className="text-4xl font-bold text-white mt-3">
             MOVIE HUB
