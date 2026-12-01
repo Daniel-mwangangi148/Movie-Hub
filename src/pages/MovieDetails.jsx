@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useLocation, useParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import MovieCard from "../components/movies/MovieCard";
 import {
   getMovieDetails,
@@ -14,6 +14,30 @@ function MovieDetails() {
   // Read the movie ID from the address and keep each detail section in state.
   const { id } = useParams();
   const location = useLocation();
+  const navigate = useNavigate();
+  const moviesPath = location.state?.from || "/";
+
+  // Return to the originating list and pass its saved scroll position back to Home.
+  const handleBackToMovies = (event) => {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return;
+    }
+
+    event.preventDefault();
+    navigate(moviesPath, {
+      state: {
+        restoreScrollY: location.state?.scrollY,
+        restoreHomeContext: location.state?.homeContext,
+      },
+    });
+  };
 
   const [movie, setMovie] = useState(null);
   const [similarMovies, setSimilarMovies] = useState([]);
@@ -116,7 +140,8 @@ function MovieDetails() {
           {loadError || "We couldn't find that movie."}
         </p>
         <Link
-          to="/"
+          to={moviesPath}
+          onClick={handleBackToMovies}
           className="mt-8 rounded-xl bg-red-600 px-6 py-3 font-semibold transition hover:bg-red-700"
         >
           Back to movies
@@ -210,7 +235,8 @@ function MovieDetails() {
       <div className="max-w-7xl mx-auto px-6 py-12">
 
         <Link
-          to={location.state?.from || "/"}
+          to={moviesPath}
+          onClick={handleBackToMovies}
           className="inline-block mb-10 text-red-500 font-semibold hover:underline"
         >
           ← Back to Movies

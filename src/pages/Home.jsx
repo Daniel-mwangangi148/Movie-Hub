@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useLocation, useSearchParams } from "react-router-dom";
 import {
   getPopularMovies,
   getTrendingMovies,
@@ -21,6 +21,7 @@ import Icon from "../components/Icon";
 
 function Home() {
   // Keep the movie list, filters, and featured picks in state as the visitor browses.
+  const location = useLocation();
   const [movies, setMovies] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -34,9 +35,13 @@ function Home() {
     searchParams.get("search") || ""
   );
 
-  const [category, setCategory] = useState("popular");
+  const [category, setCategory] = useState(
+    location.state?.restoreHomeContext?.category || "popular"
+  );
   const [genres, setGenres] = useState([]);
-  const [selectedGenre, setSelectedGenre] = useState(null);
+  const [selectedGenre, setSelectedGenre] = useState(
+    location.state?.restoreHomeContext?.selectedGenre ?? null
+  );
 
   const page = Number(searchParams.get("page")) || 1;
   const [featuredMovies, setFeaturedMovies] = useState([]);
@@ -123,6 +128,19 @@ function Home() {
 
     loadMovies();
   }, [debouncedSearchTerm, page, category, selectedGenre]);
+
+  // Restore the captured list position after the movie cards have rendered again.
+  useEffect(() => {
+    const scrollY = location.state?.restoreScrollY;
+
+    if (loading || typeof scrollY !== "number") return;
+
+    const frame = requestAnimationFrame(() => {
+      window.scrollTo(0, scrollY);
+    });
+
+    return () => cancelAnimationFrame(frame);
+  }, [loading, location.key, location.state]);
 
   // Give the heading a friendly name for the current category.
   const categoryTitles = {
@@ -286,6 +304,7 @@ function Home() {
                     <MovieCard
                       key={movie.id}
                       movie={movie}
+                      returnContext={{ category, selectedGenre }}
                     />
                   ))}
 

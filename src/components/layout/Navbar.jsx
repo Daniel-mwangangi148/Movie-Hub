@@ -327,7 +327,7 @@ function Navbar({
                     cursor-not-allowed
                   "
                 >
-                  <span className="inline-flex items-center gap-3"><Icon name="user" size={18} /> Profile (Coming Soon)</span>
+                  <span className="inline-flex items-center gap-3"><Icon name="user" size={18} /> Profile</span>
                 </button>
 
                 <button

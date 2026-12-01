@@ -1,4 +1,4 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { useAuth } from "../../context/AuthContext";
 import Notification from "../Notification";
@@ -10,9 +10,10 @@ import {
   getUserFavorites,
 } from "../../services/favoritesService";
 
-function MovieCard({ movie, onFavoriteChange }) {
+function MovieCard({ movie, onFavoriteChange, returnContext }) {
   // Prepare the display details and check whether this movie is already saved.
   const location = useLocation();
+  const navigate = useNavigate();
   const { user } = useAuth();
 
   const poster = movie.poster_path
@@ -62,6 +63,29 @@ function MovieCard({ movie, onFavoriteChange }) {
       to={`/movie/${movie.id}`}
       state={{
         from: location.pathname + location.search,
+      }}
+      onClick={(event) => {
+        // Capture the live scroll offset at click time, before this list unmounts.
+        if (event.defaultPrevented) return;
+
+        if (
+          event.button !== 0 ||
+          event.metaKey ||
+          event.ctrlKey ||
+          event.shiftKey ||
+          event.altKey
+        ) {
+          return;
+        }
+
+        event.preventDefault();
+        navigate(`/movie/${movie.id}`, {
+          state: {
+            from: location.pathname + location.search,
+            scrollY: window.scrollY,
+            homeContext: returnContext,
+          },
+        });
       }}
     >
       <div className="bg-slate-900 rounded-2xl overflow-hidden shadow-lg hover:shadow-red-500/20 hover:-translate-y-2 transition-all duration-300">
